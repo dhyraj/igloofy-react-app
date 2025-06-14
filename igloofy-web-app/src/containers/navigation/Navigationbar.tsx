@@ -1,3 +1,4 @@
+import React, { useState, useRef, useEffect } from "react";
 import MenuButton from "../../components/menu/MenuButton";
 import Logo from "../../components/logo/Logo";
 import UserProfile from "../../components/userProfile/UserProfile";
@@ -43,13 +44,31 @@ const navigationItemsRow = () => {
 };
 
 const Navigationbar = () => {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+        function handleClickOutside(event: MouseEvent) {
+            if (
+                menuRef.current &&
+                !menuRef.current.contains(event.target as Node)
+            ) {
+                setMenuOpen(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () =>
+            document.removeEventListener("mousedown", handleClickOutside);
+    }, [menuOpen]);
+
     return (
         <nav className="w-full flex relative justify-between items-center mx-auto px-3 h-15 sm:px-20 sm:h-20">
             <Logo />
             <div className="hidden md:block">{navigationItemsRow()}</div>
 
             <div className="hidden md:block">
-                <div className="flex items-center">
+                <div className="flex items-center space-x-1">
                     {navigationItem(supportSpecs)}
                     <UserProfile />
                 </div>
@@ -62,9 +81,31 @@ const Navigationbar = () => {
             </div>
 
             <div className="block md:hidden">
-                <div className="flex items-center">
+                <div ref={menuRef} className="flex items-center relative">
                     <UserProfile />
-                    <MenuButton />
+                    <MenuButton
+                        onClick={() => setMenuOpen((open) => !open)}
+                        className="ml-2"
+                        aria-label="Open menu"
+                    />
+                    {/* Dropdown menu */}
+                    {menuOpen && (
+                        <div className="absolute right-0 top-12 bg-white shadow-lg rounded-lg z-50 w-48">
+                            <ul className="flex flex-col">
+                                {navigationItems.map((item) => (
+                                    <li key={item.name}>
+                                        <a
+                                            href={item.href}
+                                            className="block px-4 py-2 hover:bg-gray-100"
+                                            onClick={() => setMenuOpen(false)}
+                                        >
+                                            {item.name}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
                 </div>
             </div>
         </nav>
