@@ -20,7 +20,8 @@ export const fetchFlatmates = async (
             params.locality = locality;
         }
         const response = await axios.get(`${URL}${cityId}`, { params });
-        return response.data;
+        console.log("Flatmates response:", response.data);
+        return response.data || ["nothing to show here"];
     } catch (error) {
         console.error("Error fetching flatmates:", error);
         throw error;

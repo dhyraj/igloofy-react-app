@@ -6,10 +6,10 @@ import UserProfile from "../../components/userProfile/UserProfile";
 
 const supportEnabled = false;
 const navigationItems = [
-    { name: "Flatmates", href: "/flatmates" },
-    { name: "Flats", href: "/flats" },
-    { name: "Mates", href: "/mates" },
-    { name: "About", href: "/about" },
+    { name: "Flatmates", href: "/flatmates", enabled: true },
+    { name: "Flats", href: "/flats", enabled: true },
+    { name: "Mates", href: "/mates", enabled: false },
+    { name: "About", href: "/about", enabled: true },
 ];
 
 const supportUsSpec = {
@@ -62,7 +62,9 @@ const Navigationbar = () => {
     const navigationItemsRow = () => {
         return (
             <div className="flex flex-1 justify-center space-x-5">
-                {navigationItems.map((item) => navigationItem(item))}
+                {navigationItems
+                    .filter((item) => item.enabled)
+                    .map((item) => navigationItem(item))}
             </div>
         );
     };
@@ -97,17 +99,21 @@ const Navigationbar = () => {
                     {menuOpen && (
                         <div className="absolute right-0 top-12 bg-white shadow-lg rounded-lg z-50 w-48">
                             <ul className="flex flex-col">
-                                {navigationItems.map((item) => (
-                                    <li key={item.name}>
-                                        <a
-                                            href={item.href}
-                                            className="block px-4 py-2 hover:bg-gray-100"
-                                            onClick={() => setMenuOpen(false)}
-                                        >
-                                            {item.name}
-                                        </a>
-                                    </li>
-                                ))}
+                                {navigationItems
+                                    .filter((item) => item.enabled)
+                                    .map((item) => (
+                                        <li key={item.name}>
+                                            <a
+                                                href={item.href}
+                                                className="block px-4 py-2 hover:bg-gray-100"
+                                                onClick={() =>
+                                                    setMenuOpen(false)
+                                                }
+                                            >
+                                                {item.name}
+                                            </a>
+                                        </li>
+                                    ))}
                             </ul>
                         </div>
                     )}
