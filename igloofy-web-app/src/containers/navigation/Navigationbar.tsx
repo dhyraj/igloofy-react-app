@@ -1,51 +1,27 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import MenuButton from "../../components/menu/MenuButton";
 import Logo from "../../components/logo/Logo";
 import UserProfile from "../../components/userProfile/UserProfile";
 
+const supportEnabled = false;
 const navigationItems = [
     { name: "Flatmates", href: "/flatmates" },
     { name: "Flats", href: "/flats" },
-    { name: "Services", href: "/services" },
+    { name: "Mates", href: "/mates" },
     { name: "About", href: "/about" },
 ];
 
-const supportSpecs = {
+const supportUsSpec = {
     name: "Support",
     href: "/support",
     className: "bg-green-300 hover:bg-green-400",
 };
 
-const navigationItem = (item: {
-    name: string;
-    href: string;
-    className?: string;
-}) => {
-    return (
-        <a
-            key={item.name}
-            className={`inline-block py-2 px-3 ${
-                item.className || " hover:bg-gray-200"
-            } rounded-full`}
-            href={item.href}
-        >
-            <div className="flex items-center relative cursor-pointer whitespace-nowrap">
-                {item.name}
-            </div>
-        </a>
-    );
-};
-const navigationItemsRow = () => {
-    return (
-        <div className="flex flex-1 justify-center space-x-5">
-            {navigationItems.map((item) => navigationItem(item))}
-        </div>
-    );
-};
-
 const Navigationbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
+    const location = useLocation();
 
     useEffect(() => {
         if (!menuOpen) return;
@@ -62,6 +38,35 @@ const Navigationbar = () => {
             document.removeEventListener("mousedown", handleClickOutside);
     }, [menuOpen]);
 
+    const navigationItem = (item: {
+        name: string;
+        href: string;
+        className?: string;
+    }) => {
+        const isActive = location.pathname === item.href;
+        return (
+            <a
+                key={item.name}
+                className={`inline-block py-2 px-3 rounded-full ${
+                    isActive ? "bg-gray-200" : ""
+                } ${item.className || "hover:bg-gray-200"}`}
+                href={item.href}
+            >
+                <div className="flex items-center relative cursor-pointer whitespace-nowrap">
+                    {item.name}
+                </div>
+            </a>
+        );
+    };
+
+    const navigationItemsRow = () => {
+        return (
+            <div className="flex flex-1 justify-center space-x-5">
+                {navigationItems.map((item) => navigationItem(item))}
+            </div>
+        );
+    };
+
     return (
         <nav className="w-full flex relative justify-between items-center mx-auto px-3 h-15 sm:px-20 sm:h-20">
             <Logo />
@@ -69,14 +74,14 @@ const Navigationbar = () => {
 
             <div className="hidden md:block">
                 <div className="flex items-center space-x-1">
-                    {navigationItem(supportSpecs)}
+                    {supportEnabled && navigationItem(supportUsSpec)}
                     <UserProfile />
                 </div>
             </div>
 
             <div className="block md:hidden">
                 <div className="flex justify-center ">
-                    {navigationItem(supportSpecs)}
+                    {supportEnabled && navigationItem(supportUsSpec)}
                 </div>
             </div>
 
