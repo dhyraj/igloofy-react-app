@@ -26,7 +26,7 @@ const FlatCard: React.FC<FlatCardProps> = ({
     rent,
     furnish,
     contacts,
-    images,
+    // images,
 }) => (
     <div className="bg-white shadow rounded p-4 flex flex-col gap-2">
         <div>

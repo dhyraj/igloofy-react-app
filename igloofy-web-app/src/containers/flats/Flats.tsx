@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchFlats } from "../../api/fetchFlats";
 import Card from "../../components/card/Card";
 
@@ -10,7 +10,7 @@ const Flats = () => {
     const [loadingMore, setLoadingMore] = useState(false);
 
     useEffect(() => {
-        fetchFlats("Bengaluru", null, 1, null)
+        fetchFlats("Bangalore", null, 1, null)
             .then((data) => {
                 setFlats(data);
                 setHasMore(data && data.length > 0);
@@ -21,7 +21,7 @@ const Flats = () => {
 
     const loadMore = () => {
         setLoadingMore(true);
-        fetchFlats("Bengaluru", null, page + 1, null)
+        fetchFlats("Bangalore", null, page + 1, null)
             .then((data) => {
                 if (data && data.length > 0) {
                     setFlats((prev) => [...prev, ...data]);
@@ -37,7 +37,7 @@ const Flats = () => {
     if (loading) return <div>Loading...</div>;
 
     return (
-        <div>
+        <div className="px-2 md:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {flats.map((item) => (
                     <Card key={item.id} {...item} />

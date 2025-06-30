@@ -19,6 +19,7 @@ export const fetchFlatmates = async (
         if (locality) {
             params.locality = locality;
         }
+        params.size = 10;
         const response = await axios.get(`${URL}${cityId}`, { params });
         console.log("Flatmates response:", response.data);
         return response.data || ["nothing to show here"];

@@ -1,1 +1,1 @@
-export const API_DOMAIN = "http://192.168.0.106:80";
+export const API_DOMAIN = "http://3.109.123.168:8080";

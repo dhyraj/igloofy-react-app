@@ -19,6 +19,7 @@ export const fetchFlats = async (
         if (locality) {
             params.locality = locality;
         }
+        params.size = 10;
         const response = await axios.get(`${URL}${cityId}`, { params });
         return response.data;
     } catch (error) {

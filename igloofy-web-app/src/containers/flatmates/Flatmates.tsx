@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchFlatmates } from "../../api/fetchFlatmates";
 import Loading from "../../components/logo/Loading";
 import Card from "../../components/card/Card";
@@ -39,7 +39,7 @@ const Flatmates = () => {
     if (loading) return <Loading />;
 
     return (
-        <div>
+        <div className="px-2 md:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {flatmates.map((item) => (
                     <Card key={item.id} {...item} />
